@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { api } from "./api";
+import { handoffAvailable, failureState } from "./editorState";
 type Fields = {
   body: string;
   angle: string;
@@ -30,6 +31,7 @@ export default function Studio({ prefs }: { prefs: any }) {
     [ai, suggest] = useState(""),
     [link, setLink] = useState(""),
     [busy, working] = useState(false);
+  const [mobilePane, setMobilePane] = useState("Write");
   const latest = useRef(value),
     saved = useRef(value),
     rev = useRef(0),
@@ -83,7 +85,7 @@ export default function Studio({ prefs }: { prefs: any }) {
       }
       state("Saved");
     } catch (e) {
-      blocked.current = String(e).includes("newer version");
+      blocked.current = failureState(e) === "Version conflict";
       state(blocked.current ? "Version conflict" : "Save failed");
       note(String(e));
     } finally {
@@ -116,7 +118,7 @@ export default function Studio({ prefs }: { prefs: any }) {
       </>
     );
   const locked = d.status === "Published",
-    ready = d.approved_revision === d.revision && status === "Saved";
+    ready = handoffAvailable(d.approved_revision, d.revision, status);
   return (
     <>
       <header>
@@ -125,7 +127,18 @@ export default function Studio({ prefs }: { prefs: any }) {
           <h1>{d.title}</h1>
         </div>
       </header>
-      <div className="studio">
+      <div className="mobile-switch">
+        {["Write", "Reference"].map((x) => (
+          <button
+            aria-pressed={mobilePane === x}
+            key={x}
+            onClick={() => setMobilePane(x)}
+          >
+            {x}
+          </button>
+        ))}
+      </div>
+      <div className="studio" data-pane={mobilePane}>
         <section className="paper">
           <div className="line">
             <label>

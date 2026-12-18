@@ -323,3 +323,25 @@ h2 {
     margin-top: -18px;
   }
 }
+
+.mobile-switch {
+  display: none;
+}
+@media (max-width: 830px) {
+  .mobile-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mobile-switch button[aria-pressed="false"] {
+    background: transparent;
+    color: #285b43;
+  }
+  .studio[data-pane="Write"] .side,
+  .studio[data-pane="Reference"] .paper {
+    display: none;
+  }
+  .studio .side {
+    margin-top: 0;
+  }
+}

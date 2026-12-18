@@ -3,7 +3,7 @@
 A private editorial desk for finding stories, capturing ideas and writing LinkedIn posts. React and FastAPI share one origin. PostgreSQL stores preferences, source evidence, draft revisions and publication records.
 
 ## First sign-in
-Open the deployed web URL. In the Render dashboard open **contentpilot-web → Environment → OWNER_PASSWORD**, reveal it privately, then sign in. Render generates both the owner password and cookie-signing key. Rotate both to revoke active sessions. The web service is publicly reachable and protects editorial data with owner authentication. Application credentials do not belong in Git.
+Open the deployed web URL. In the Render dashboard open **contentpilot-web-tcft → Environment → OWNER_PASSWORD**, reveal it privately, then sign in. Render generates both the owner password and cookie-signing key. Rotate both to revoke active sessions. The web service is publicly reachable and protects editorial data with owner authentication. Application credentials do not belong in Git.
 
 Start in Settings. Add an HTTPS publisher RSS endpoint or an explicitly permitted article page. JSON APIs must return an array (or an items/results array) with title, URL/link and optional content/description. Refresh in Today and save an interesting story. Original ideas work immediately without a source. Choose a writing preset, save a personal observation, edit the draft and approve the saved version. Copy it and publish manually on LinkedIn. Confirm the publication in Studio. Library includes earlier versions and a searchable history.
 
